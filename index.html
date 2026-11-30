@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كارتك - اعمل كارت دعوة أو تهنئة في ٣٠ ثانية</title>
 <meta name="description" content="اعمل كارت دعوة أو تهنئة شيك: عيد ميلاد، فرح، خطوبة، نجاح، رمضان، مولود. اختار الشكل، اكتب اسمك، وابعته صورة أو لينك على واتساب.">
@@ -160,4 +162,18 @@ function sendG(i){const n=guests()[i],o=Object.assign({},S,{to:n}),u=location.or
 $('gs').addEventListener('input',renderG);
 if(view){document.querySelectorAll('main > .card').forEach(c=>{if(c.id!=='prev'&&c.id!=='viewTop')c.style.display='none'});const e=document.createElement('div');e.id='env';e.innerHTML='<div class="envl"><i>💌</i></div><div style="margin-top:24px;font-size:20px;font-weight:700">'+(S.to?'يا '+esc(S.to)+'، ':'')+(S.fr?'كارت من '+esc(S.fr):'وصلك كارت')+'</div><div style="margin-top:8px;opacity:.85">دوس عشان تفتحه</div>';e.onclick=()=>{e.classList.add('open');setTimeout(()=>e.remove(),800)};document.body.appendChild(e)}
 draw();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
