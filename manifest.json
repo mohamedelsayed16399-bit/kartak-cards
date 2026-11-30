@@ -1,0 +1,12 @@
+{
+  "name": "كارتك - اعمل كارت دعوة أو تهنئة في ٣٠ ثانية",
+  "short_name": "كارتك - اعمل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": []
+}
