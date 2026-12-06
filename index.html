@@ -39,6 +39,8 @@ button.b.wa{background:#16a34a}button.b.g{background:#e7e3f7;color:var(--ink)}
 @keyframes fl{50%{transform:translateY(-10px)}}
 .gb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2ddf3}
 .gb button{background:#16a34a;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+</style><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
 </style></head><body>
 <header><h1>💌 كارتك</h1><p>كارت دعوة أو تهنئة شيك في ٣٠ ثانية</p></header>
 <main>
