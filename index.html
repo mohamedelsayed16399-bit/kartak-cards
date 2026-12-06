@@ -93,7 +93,7 @@ function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
 try{const h=location.hash.slice(1);if(h){S=Object.assign(S,dec(h));view=true}}catch(e){}
 $('ocs').innerHTML=OC.map((o,i)=>`<button class="oc" onclick="pickO(${i})">${o.n}</button>`).join('');
-$('ths').innerHTML=TH.map((t,i)=>`<button class="th" style="background:linear-gradient(135deg,${t[0]},${t[1]})" onclick="pickT(${i})"></button>`).join('');
+$('ths').innerHTML=TH.map((t,i)=>`<button class="th" style="background:linear-gradient(135deg,${t[0]},${t[1]})" onclick="pickT(${i})" aria-label="اختيار لون الخلفية ${i+1}"></button>`).join('');
 function pickO(i,keep){S.o=i;if(S.t===null||!keep)S.t=OC[i].th;if(!keep||!S.msg)S.msg=OC[i].m;$('msg').value=S.msg;draw()}
 const PN=['✨ نجوم','🕌 زخرفة','🌊 موجات','🎊 كونفتي','▭ سادة'];
 $('pts').innerHTML=PN.map((n,i)=>`<button class="oc" onclick="setPt(${i})">${n}</button>`).join('');
@@ -113,7 +113,7 @@ kk:['كتب كتابنا على سنة الله ورسوله، تشرفونا','
 let aidx={};
 function altMsg(){const k=OC[S.o].k,a=[OC[S.o].m].concat(ALT[k]||[]);aidx[k]=((aidx[k]||0)+1)%a.length;S.msg=a[aidx[k]];$('msg').value=S.msg;draw()}
 const SK=['','🎈','🌹','⭐','👑','🎉','🕊️','🌙','💖','🦋','🔥','🍰','🎁','🕌','🌴'];
-$('sks').innerHTML=SK.map((e,i)=>`<button class="oc" onclick="setSk(${i})">${e||'بدون'}</button>`).join('');
+$('sks').innerHTML=SK.map((e,i)=>`<button class="oc" onclick="setSk(${i})" aria-label="ستيكر ${['بدون','بالون','وردة','نجمة','تاج','احتفال','حمامة','قمر','قلب','فراشة','نار','كعكة','هدية','مسجد','نخلة'][i]}">${e||'بدون'}</button>`).join('');
 function setSk(i){S.sk=SK[i];draw()}
 function setPt(i){S.pt=i;draw()}function setF(i){S.ft=i;draw()}
 $("phf").addEventListener("change",e=>{const f=e.target.files[0];if(!f){PH=null;draw();return}const im=new Image();im.onload=()=>{PH=im;draw()};im.src=URL.createObjectURL(f)});
