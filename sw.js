@@ -1,19 +1,26 @@
-// مسودة service worker محلية — دورة تطوير ثانية في حلقة 2026-11-30_0259 (مشتقة من قائمة ملفات المصدر الحقيقي، لم تُختبر بالتشغيل)
-// المشروع: kartak-cards | الكاش: kartak-cards-v2 | CORE من لقطة المصدر الحقيقي (sources/kartak-cards/) فقط
-const CACHE = 'kartak-cards-v9';
+// service worker لـkartak-cards — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
+const CACHE = 'kartak-cards-v10';
 const PREFIX = 'kartak-cards-';
+const CORE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
-const CORE = ['./', './index.html'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter(isOwnCache).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+// الصفحة: الشبكة الأول (أي تحديث يوصل فورًا)، والكاش بديل لما النت يقع.
+// الملفات الثابتة (أيقونات، manifest، install.js): الكاش الأول للسرعة، وبتتحدّث مع كل نسخة كاش جديدة.
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  if (new URL(req.url).origin !== self.location.origin) return;
+  const isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  if (isDoc) {
+    e.respondWith(
+      fetch(req).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp).catch(() => {})); return res; })
+        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
-    fetch(e.request).then((r) => {
-      const copy = r.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-      return r;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+    caches.match(req).then((m) => m || fetch(req).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp).catch(() => {})); return res; }))
+      .catch(() => caches.match('./index.html'))
   );
 });
-// network-first: الشبكة الأول، والكاش fallback لما النت يقع (2026-12-11)
