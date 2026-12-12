@@ -1,5 +1,5 @@
 // service worker لـkartak-cards — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
-const CACHE = 'kartak-cards-v10';
+const CACHE = 'kartak-cards-v11';
 const PREFIX = 'kartak-cards-';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
