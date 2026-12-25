@@ -1,5 +1,5 @@
 // service worker لـkartak-cards — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
-const CACHE = 'kartak-cards-v11';
+const CACHE = 'kartak-cards-v12';
 const PREFIX = 'kartak-cards-';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
@@ -21,6 +21,6 @@ self.addEventListener('fetch', (e) => {
   }
   e.respondWith(
     caches.match(req).then((m) => m || fetch(req).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp).catch(() => {})); return res; }))
-      .catch(() => caches.match('./index.html'))
+      .catch(() => new Response('offline', { status: 504, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
   );
 });
