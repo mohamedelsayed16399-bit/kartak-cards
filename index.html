@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كارتك - اعمل كارت دعوة أو تهنئة في ٣٠ ثانية</title>
@@ -66,6 +67,63 @@ button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;
 </style>
 
 </head><body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/kartak-cards/apk/kartak-cards.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <header><h1>💌 كارتك</h1><p>كارت دعوة أو تهنئة شيك في ٣٠ ثانية</p></header>
 <main>
 <div id="viewTop" class="card view" style="display:none"><div style="font-size:15px">💌 وصلك كارت!</div></div>
@@ -120,6 +178,9 @@ let view=false;
 function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
 try{const h=location.hash.slice(1);if(h){S=Object.assign(S,dec(h));view=true}}catch(e){}
+const KARTAK_KEY='kartak_draft_v1';
+if(!view){try{const d=JSON.parse(localStorage.getItem(KARTAK_KEY)||'null');if(d&&typeof d==='object'&&!Array.isArray(d)){['o','t','sz','pt','ft'].forEach(k=>{if(Number.isInteger(d[k]))S[k]=d[k]});['fr','to','msg','dt','pl','dd','c1','c2','sk','gs'].forEach(k=>{if(typeof d[k]==='string')S[k]=d[k].slice(0,2000)});if(S.o<0||S.o>=OC.length)S.o=0;if(S.t!==null&&(S.t<0||S.t>=TH.length))S.t=null;if(![0,1,2].includes(S.sz))S.sz=0;}}catch(e){}}
+function saveDraft(){if(view)return;try{const gsEl=document.getElementById('gs');localStorage.setItem(KARTAK_KEY,JSON.stringify(Object.assign({},S,{gs:gsEl?gsEl.value:''})))}catch(e){}}
 $('ocs').innerHTML=OC.map((o,i)=>`<button class="oc" onclick="pickO(${i})">${o.n}</button>`).join('');
 $('ths').innerHTML=TH.map((t,i)=>`<button class="th" style="background:linear-gradient(135deg,${t[0]},${t[1]})" onclick="pickT(${i})" aria-label="اختيار لون الخلفية ${i+1}"></button>`).join('');
 function pickO(i,keep){S.o=i;if(S.t===null||!keep)S.t=OC[i].th;if(!keep||!S.msg)S.msg=OC[i].m;$('msg').value=S.msg;draw()}
@@ -192,6 +253,7 @@ function draw(){
  if(S.fr){g.fillStyle='#ffffff22';rr(g,160,H-330,W-320,130,30);g.fill();g.fillStyle=th[2];g.font='bold 54px '+FF;g.fillText(S.fr,W/2,H-245)}
  g.globalAlpha=.7;g.font='28px sans-serif';g.fillText('اتعمل بـ كارتك 💌',W/2,H-110);g.globalAlpha=1;
  $('s1').classList.toggle('on',!S.sz);$('s2').classList.toggle('on',S.sz===1);$('s3').classList.toggle('on',S.sz===2);
+ saveDraft();
  document.querySelectorAll('#ocs .oc').forEach((b,i)=>b.classList.toggle('on',i===S.o));
  [0,1,2].forEach(i=>$('f'+i).classList.toggle('on',(S.ft||0)===i));document.querySelectorAll('#sks .oc').forEach((b,i)=>b.classList.toggle('on',SK[i]===(S.sk||'')));document.querySelectorAll('#pts .oc').forEach((b,i)=>b.classList.toggle('on',i===(S.pt||0)));document.querySelectorAll('.th').forEach((b,i)=>b.classList.toggle('on',i===(S.t===null?oc.th:S.t)));
 }
@@ -208,12 +270,12 @@ if(view){$('editor').style.display='none';$('viewTop').style.display='block';$('
  document.querySelector('.bar button.wa').style.display='none';document.querySelector('.bar button').nextElementSibling&&0;
  document.querySelector('.bar').innerHTML='<button class="b" onclick="shareImg()">نزّل الكارت 🖼️</button>';
  document.title='💌 وصلك كارت'+(S.fr?' من '+S.fr:'')}
-else{$('fr').value=S.fr;$('to').value=S.to;$('dd').value=S.dd;$('pl').value=S.pl;pickO(S.o,!!S.msg)}
+else{$('fr').value=S.fr;$('to').value=S.to;$('dd').value=S.dd;$('pl').value=S.pl;if(S.gs)$('gs').value=S.gs;if(S.c1)$('c1').value=S.c1;if(S.c2)$('c2').value=S.c2;pickO(S.o,!!S.msg);renderG()}
 function guests(){return $('gs').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,60)}
 function renderG(){const g=guests();$('gl').innerHTML=g.map((n,i)=>`<div class="gb"><span>${esc(n)}</span><button onclick="sendG(${i})">واتساب 💬</button></div>`).join('')}
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function sendG(i){const n=guests()[i],o=Object.assign({},S,{to:n}),u=location.origin+location.pathname+'#'+enc(o);window.open('https://wa.me/?text='+encodeURIComponent('يا '+n+'، '+(S.fr?S.fr+' بعتلك كارت 💌':'وصلك كارت 💌')+'\n'+u),'_blank')}
-$('gs').addEventListener('input',renderG);
+$('gs').addEventListener('input',()=>{renderG();saveDraft()});
 if(view){document.querySelectorAll('main > .card').forEach(c=>{if(c.id!=='prev'&&c.id!=='viewTop')c.style.display='none'});const e=document.createElement('div');e.id='env';e.innerHTML='<div class="envl"><i>💌</i></div><div style="margin-top:24px;font-size:20px;font-weight:700">'+(S.to?'يا '+esc(S.to)+'، ':'')+(S.fr?'كارت من '+esc(S.fr):'وصلك كارت')+'</div><div style="margin-top:8px;opacity:.85">دوس عشان تفتحه</div>';e.onclick=()=>{e.classList.add('open');setTimeout(()=>e.remove(),800)};document.body.appendChild(e)}
 draw();
 </script><script>
@@ -256,10 +318,4 @@ document.addEventListener("scroll",upd,true);addEventListener("resize",upd);setI
 })();
 </script>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/kartak-cards/apk/kartak-cards.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
 </body></html>
