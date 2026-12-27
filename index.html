@@ -263,9 +263,9 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTime
 function showCopy(u){const i=$('copyUrl');i.value=u;$('copyBox').style.display='block';i.focus();i.select()}
 async function copyManual(){const i=$('copyUrl');try{await navigator.clipboard.writeText(i.value);toast('اتنسخ اللينك ✅');$('copyBox').style.display='none'}catch(e){i.focus();i.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}if(ok){toast('اتنسخ اللينك ✅');$('copyBox').style.display='none'}else toast('حدد اللينك وانسخه يدوي')}}
 async function copyLink(){const u=link();try{await navigator.clipboard.writeText(u);toast('اتنسخ اللينك ✅')}catch(e){showCopy(u)}}
-function shareImg(){$('cv').toBlob(async b=>{const f=new File([b],'kartak.png',{type:'image/png'});
+function shareImg(){$('cv').toBlob(async b=>{const f=new File([b],'kartak.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'اتعمل بـ كارتك: '+location.origin+location.pathname});return}catch(e){}}
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kartak.png';a.click()})}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kartak.jpg';a.click()},'image/jpeg',0.88)}
 if(view){$('editor').style.display='none';$('viewTop').style.display='block';$('ph').style.display='none';$('hint').style.display='none';$('vcta').style.display='block';
  document.querySelector('.bar button.wa').style.display='none';document.querySelector('.bar button').nextElementSibling&&0;
  document.querySelector('.bar').innerHTML='<button class="b" onclick="shareImg()">نزّل الكارت 🖼️</button>';
